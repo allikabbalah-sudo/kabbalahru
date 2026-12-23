@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="robots" content="noindex">
+  <title>Спасибо | Семья Ноах</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#11120f; --ink:#f3f0e7; --muted:#b9b7aa; --soft:#8e9183; --gold:#c9ad72; --gold2:#e0c991; --line:rgba(201,173,114,.22); --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:radial-gradient(ellipse at 75% 20%,rgba(201,173,114,.10),transparent 40%),var(--bg); font-family:var(--sans); line-height:1.65; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(760px,calc(100% - 44px)); margin:0 auto; }
+    header { border-bottom:1px solid rgba(255,255,255,.07); }
+    .nav { min-height:76px; display:flex; align-items:center; }
+    .brand { display:flex; align-items:center; gap:12px; font-family:var(--serif); font-size:22px; }
+    .brand-mark { width:31px; height:31px; border:1px solid var(--gold); transform:rotate(45deg); display:grid; place-items:center; }
+    .brand-mark span { width:11px; height:11px; border:1px solid var(--gold); display:block; }
+    main { padding:90px 0 80px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:12px; color:var(--gold2); font-size:11px; font-weight:700; letter-spacing:.19em; text-transform:uppercase; }
+    .eyebrow:before { content:""; width:30px; height:1px; background:var(--gold); }
+    h1 { font-family:var(--serif); font-weight:400; line-height:1.14; font-size:clamp(40px,7vw,64px); margin:22px 0; }
+    p { color:var(--muted); font-size:16px; max-width:620px; }
+    .steps { margin:44px 0; border-top:1px solid var(--line); }
+    .step { display:grid; grid-template-columns:56px 1fr; gap:18px; padding:22px 0; border-bottom:1px solid var(--line); }
+    .num { font-family:var(--serif); color:var(--gold); font-size:28px; line-height:1.2; }
+    .step h2 { font-family:var(--serif); font-weight:400; font-size:22px; margin:0 0 6px; }
+    .step p { margin:0; font-size:14px; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:36px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:54px; padding:0 25px; border:1px solid var(--gold); background:var(--gold); color:#171710; font-size:12px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    .btn-outline { background:transparent; color:var(--ink); border-color:rgba(243,240,231,.32); }
+    .note { margin-top:34px; font-size:12px; color:var(--soft); max-width:620px; }
+    footer { padding:30px 0; border-top:1px solid rgba(255,255,255,.08); color:var(--soft); font-size:11px; }
+    @media (max-width:700px) { .wrap { width:calc(100% - 34px); } main { padding:60px 0; } .actions .btn { width:100%; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Семья Ноах, на главную"><span class="brand-mark"><span></span></span> Семья Ноах</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <span class="eyebrow">Заявка получена</span>
+    <h1>Спасибо.<br>Ваша заявка получена.</h1>
+    <p>Представитель Семьи Ноах свяжется с вами в WhatsApp или по электронной почте, по контактам, которые вы указали, чтобы договориться о личном разговоре о вашей ситуации.</p>
+    <p>Первичный разбор бесплатный и ни к чему вас не обязывает.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <div>
+          <h2>Личный разговор</h2>
+          <p>Мы свяжемся с вами, чтобы понять обстоятельства и ответить на первые вопросы.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <div>
+          <h2>Разбор</h2>
+          <p>Разбор смотрит совместимость, внутренний склад каждого и саму связь между вами.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <div>
+          <h2>Честный вывод</h2>
+          <p>Вы получите прямой вывод о том, есть ли смысл двигаться дальше. Если смысла нет, мы так и скажем.</p>
+        </div>
+      </div>
+    </div>
+
+    <p>Если ваши контакты изменились или вы хотите начать разговор уже сейчас, напишите нам напрямую в WhatsApp.</p>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/972552627612" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn btn-outline" href="index.html">Вернуться на главную</a>
+    </div>
+
+    <p class="note">Разборы носят характер духовной оценки и подсказок. Конкретный результат не гарантируется, а чужая свободная воля и личный выбор должны уважаться.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">© <span id="year"></span> Семья Ноах</div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

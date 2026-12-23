@@ -196,6 +196,20 @@
     }
 
 
+
+    .confirm-overlay { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(8,9,7,.78); }
+    .confirm-overlay.is-open { display:flex; }
+    .confirm-box { width:min(520px,100%); max-height:90vh; overflow-y:auto; background:#20221b; border:1px solid rgba(201,173,114,.55); padding:30px; box-shadow:0 24px 70px rgba(0,0,0,.6); }
+    .confirm-box h2 { font-size:28px; margin:0 0 10px; }
+    .confirm-box > p { font-size:14px; margin:0 0 20px; }
+    .confirm-rows { border-top:1px solid var(--line); margin-bottom:24px; }
+    .confirm-row { display:grid; grid-template-columns:150px 1fr; gap:14px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); font-size:14px; }
+    .confirm-row span { color:var(--soft); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding-top:3px; }
+    .confirm-row strong { color:var(--ink); font-weight:500; word-break:break-word; }
+    .confirm-actions { display:flex; flex-direction:column; gap:10px; }
+    .confirm-actions .btn { width:100%; }
+    @media (max-width:700px) { .confirm-box { padding:24px 20px; } .confirm-row { grid-template-columns:1fr; gap:3px; } }
+
     /* Cookie consent interface */
     .cookie-banner { position: fixed; z-index: 2000; left: 22px; bottom: 22px; width: min(470px, calc(100vw - 32px)); padding: 25px; background: #20221b; border: 1px solid rgba(201,173,114,.55); box-shadow: 0 18px 60px rgba(0,0,0,.55); color: var(--ink); display: none; }
     .cookie-banner.is-visible { display: block; }
@@ -284,7 +298,7 @@
       <div>
         <p>Семья Ноах происходит из еврейского священнического рода, по преданию восходящего к Ноаху.</p>
         <p>Вместе с этим наследием в семье бережно сохраняли и передавали от поколения к поколению каббалистические знания и учения. Сегодня именно этот опыт лежит в основе нашей работы с отношениями и семьёй.</p>
-        <p>Мы смотрим через это знание на совместимость, повторяющиеся сценарии в отношениях и скрытые узлы между людьми. Каждое обращение смотрим вживую, без лишней суеты и с честными ориентирами с самого начала.</p>
+        <p>Мы смотрим через это знание на совместимость, повторяющиеся сценарии в отношениях и скрытые узлы между людьми. Каждое обращение разбираем лично и внимательно, без лишней суеты и с честными ориентирами с самого начала.</p>
       </div>
     </div>
   </section>
@@ -532,6 +546,19 @@
 </footer>
 
 
+
+<div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-box">
+    <h2 id="confirmTitle">Проверьте ваши контакты</h2>
+    <p>Представитель Семьи Ноах свяжется с вами в WhatsApp или по электронной почте. Пожалуйста, убедитесь, что контакты указаны верно, чтобы мы могли с вами связаться.</p>
+    <div class="confirm-rows" id="confirmRows"></div>
+    <div class="confirm-actions">
+      <button type="button" class="btn" id="confirmSend">Да, контакты верны. Отправить заявку</button>
+      <button type="button" class="btn btn-outline" id="confirmEdit">Исправить контакты</button>
+    </div>
+  </div>
+</div>
+
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieTitle" aria-describedby="cookieDescription">
   <h2 id="cookieTitle">Настройки конфиденциальности</h2>
   <p id="cookieDescription">Сайт использует базовое хранилище для корректной работы. С вашего согласия Google Analytics помогает оценивать посещаемость, а Google Ads — эффективность рекламы. Можно принять всё, отклонить лишнее или выбрать вручную.</p>
@@ -565,7 +592,15 @@
   const form = document.getElementById('leadForm');
   const statusBox = document.getElementById('formStatus');
   const submitBtn = document.getElementById('submitBtn');
-  form.addEventListener('submit', async (event) => {
+  const confirmOverlay = document.getElementById('confirmOverlay');
+  const confirmRows = document.getElementById('confirmRows');
+  const confirmSend = document.getElementById('confirmSend');
+  const confirmEdit = document.getElementById('confirmEdit');
+  function closeConfirm() { confirmOverlay.classList.remove('is-open'); }
+  confirmEdit.addEventListener('click', () => { closeConfirm(); document.getElementById('fullName').focus(); });
+  confirmOverlay.addEventListener('click', (event) => { if (event.target === confirmOverlay) closeConfirm(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeConfirm(); });
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
     statusBox.className = 'form-status';
     statusBox.textContent = '';
@@ -574,9 +609,28 @@
     if (!whatsapp && !email) {
       statusBox.textContent = 'Укажите номер WhatsApp или электронную почту, чтобы мы могли связаться с вами.';
       statusBox.classList.add('show', 'error');
-      (!whatsapp ? document.getElementById('whatsapp') : document.getElementById('email')).focus();
+      document.getElementById('whatsapp').focus();
       return;
     }
+    const rows = [
+      ['Имя', document.getElementById('fullName').value.trim()],
+      ['WhatsApp', whatsapp || 'Не указан'],
+      ['Электронная почта', email || 'Не указана']
+    ];
+    confirmRows.innerHTML = '';
+    rows.forEach(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'confirm-row';
+      const span = document.createElement('span'); span.textContent = label;
+      const strong = document.createElement('strong'); strong.textContent = value;
+      row.append(span, strong);
+      confirmRows.appendChild(row);
+    });
+    confirmOverlay.classList.add('is-open');
+    confirmSend.focus();
+  });
+  confirmSend.addEventListener('click', async () => {
+    closeConfirm();
     submitBtn.disabled = true;
     submitBtn.textContent = 'Отправляем…';
     try {
@@ -586,9 +640,8 @@
         headers: { 'Accept': 'application/json' }
       });
       if (response.ok) {
-        form.reset();
-        statusBox.textContent = 'Спасибо, заявка отправлена. Мы посмотрим её и свяжемся с вами по указанному контакту.';
-        statusBox.classList.add('show');
+        window.location.href = 'thankyou.html';
+        return;
       } else {
         let message = 'Отправить заявку не удалось. Попробуйте ещё раз чуть позже.';
         try {
